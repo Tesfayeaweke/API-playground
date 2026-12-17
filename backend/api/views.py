@@ -1,28 +1,18 @@
 import json
 from django.shortcuts import render
 from django.http import JsonResponse
+import json
 
 def greetings(request,*args,**kwargs):
-    body   = request.body
-
+    try:
+        data = json.loads(request.body) # This wil cause error unless if there is nothing in the body.
+    except Exception:
+        pass
     data = {}
     data["headers"] = dict(request.headers)
+    data["content-type"] = request.content_type
+    data["params"] = dict(request.GET)
     
-    
-    # try:
-    #     data =json.loads(body)
-    #     print(data)
-    # except:
-    #     pass
-
-    
-    
-    print(request.path)
-    print(request.content_type)
-    print(request.GET)
-    print(request.POST)
-
-    # return(JsonResponse({'greet':'hi'}))
     return JsonResponse(data)
     
 
